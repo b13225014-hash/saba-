@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)https://run-html-chat.deepseeksvc.com/usercontent/usercontent.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>SABA · AI &amp; ML Portfolio</title>
+  <!-- Google Fonts & Font Awesome for clean, professional icons -->
+  <link href="./css2" rel="stylesheet">
+  <link rel="stylesheet" href="./all.min.css">
+  <style>body { margin: 0; }</style><style>
+    /* ----- GLOBAL RESET & PROFESSIONAL THEME ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fafcff;
+      color: #1a2639;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    /* ----- TYPOGRAPHY & LINK STYLES (clean, corporate) ----- */
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 4px solid rgba(37, 99, 235, 0.15);
+      padding-bottom: 0.65rem;
+      display: inline-block;
+      color: #0b2d4b;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .section-header i {
+      color: #2563eb;
+      font-size: 1.9rem;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    a:hover {
+      color: #1e40af;
+      text-decoration: underline;
+    }
+
+    /* ----- HEADER / PROFILE CARD (elevated, with soft shadow) ----- */
+    .profile-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2.4rem 2.8rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 15px 35px -10px rgba(0,20,50,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ffffff50;
+      backdrop-filter: blur(2px);
+    }
+
+    .profile-info h1 {
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: #0a2647;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .profile-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .profile-badge span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+      color: #2c3e50;
+    }
+
+    .profile-badge i {
+      width: 22px;
+      color: #2563eb;
+      font-size: 1.15rem;
+    }
+
+    .profile-cta {
+      background: #f0f6ff;
+      padding: 1.5rem 1.8rem;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .profile-cta .contact-chip {
+      background: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      border: 1px solid #e9edf4;
+    }
+
+    /* ----- LAYOUT: 2-COLUMN GRID (clean separation) ----- */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    /* universal card style */
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.02);
+      border: 1px solid #f1f5fa;
+      height: fit-content;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #dbeafe;
+      box-shadow: 0 18px 35px -8px rgba(37,99,235,0.06);
+    }
+
+    .list-education {
+      list-style: none;
+    }
+
+    .list-education li {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px dashed #edf2f7;
+      padding-bottom: 1.2rem;
+    }
+
+    .list-education li:last-child {
+      border-bottom: none;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0a2c3d;
+    }
+
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #4a5c6c;
+      margin-top: 5px;
+    }
+
+    .marks {
+      background: #eef2f6;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #1e3f5c;
+    }
+
+    /* tech chips / skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .skill-chip {
+      background: #f2f8ff;
+      padding: 0.45rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e4b6e;
+      border: 1px solid #dfebfa;
+      transition: all 0.2s;
+    }
+
+    .skill-chip i {
+      margin-right: 6px;
+      color: #2c6b9e;
+    }
+
+    .skill-chip:hover {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .skill-chip:hover i {
+      color: white;
+    }
+
+    /* project items */
+    .project-item {
+      margin-bottom: 1.9rem;
+    }
+
+    .project-item h4 {
+      font-size: 1.25rem;
+      font-weight: 650;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-item h4 i {
+      color: #2563eb;
+      font-size: 1.2rem;
+    }
+
+    .project-desc {
+      padding-left: 0.4rem;
+      border-left: 3px solid #b1d0ff;
+      padding-left: 1.1rem;
+      color: #33485d;
+    }
+
+    .project-desc p {
+      margin-bottom: 0.5rem;
+    }
+
+    .strength-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem 1.8rem;
+      list-style: none;
+    }
+
+    .strength-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 450;
+    }
+
+    .strength-list i {
+      color: #2563eb;
+      font-size: 0.95rem;
+    }
+
+    .hobby-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hobby-pills span {
+      background: #f4f7fd;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 450;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e3ebf3;
+    }
+
+    hr {
+      border: none;
+      border-top: 1.5px solid #ecf3fa;
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #566e7e;
+      padding-top: 1.2rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 850px) {
+      .two-col-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.4rem;
+        padding: 1.8rem;
+      }
+      .profile-info h1 {
+        font-size: 2.3rem;
+      }
+      .strength-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* additional polish */
+    .badge-light {
+      background: #e7edf5;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e3c5a;
+    }
+
+    .icon-ring {
+      background: #eef4ff;
+      padding: 0.7rem;
+      border-radius: 18px;
+      color: #2563eb;
+    }
+
+    .contact-line {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- #######  HERO / CONTACT CARD  ####### -->
+    <div class="profile-card">
+      <div class="profile-info">
+        <h1>SABA</h1>
+        <div class="profile-badge">
+          <span><i class="fas fa-map-marker-alt"></i> Multan, Pakistan</span>
+          <span><i class="fas fa-mobile-alt"></i> 0307-64713337</span>
+          <span><i class="fas fa-envelope"></i> qsaba7367@gmail.com</span>
+        </div>
+        <div class="contact-line">
+          <span class="badge-light"><i class="fas fa-graduation-cap" style="margin-right: 6px;"></i>8th Semester · AI</span>
+          <span class="badge-light"><i class="fas fa-robot"></i> ML/DL</span>
+        </div>
+      </div>
+      <div class="profile-cta">
+        <div class="contact-chip">
+          <i class="fas fa-qrcode" style="margin-right: 8px;"></i> available for opportunities
+        </div>
+        <div style="margin-top: 12px; font-size: 0.9rem; color: #365e7a;">
+          <i class="fas fa-file-alt"></i> Generative AI · Deep Learning
+        </div>
+      </div>
+    </div>
+
+    <!-- ########  CAREER OBJECTIVE  ######## -->
+    <div style="margin-bottom: 2.2rem; background: white; border-radius: 24px; padding: 1.8rem 2.2rem; border: 1px solid #f0f5fc;">
+      <div class="section-header">
+        <i class="fas fa-bullseye" style="font-size: 1.9rem;"></i>
+        <h2 style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">Career Objective</h2>
+      </div>
+      <p style="font-size: 1.15rem; font-weight: 400; color: #1e3a5a; line-height: 1.6;">
+        Motivated and detail-oriented final-year student specializing in Artificial Intelligence and Machine Learning. 
+        Strong background in programming, data analysis, and graphic design. Passionate about applying AI-driven solutions 
+        to real-world problems and continuously learning emerging technologies.
+      </p>
+    </div>
+
+    <!-- ########  2-COLUMN CORE INFO (EDUCATION + TECH SKILLS)  ######## -->
+    <div class="two-col-grid">
+      <!-- LEFT: EDUCATION (detailed) -->
+      <div class="card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.6rem;">
+          <i class="fas fa-university" style="font-size: 1.8rem; color: #2563eb;"></i>
+          <h2 style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">Education</h2>
+        </div>
+        <ul class="list-education">
+          <li>
+            <div class="edu-title">BS (8th Semester) – Artificial Intelligence</div>
+            <div style="font-weight: 500; color: #1e3a63;">Bahauddin Zakariya University</div>
+            <div class="edu-meta">
+              <span><i class="fas fa-book-open"></i> Optimization Theory</span>
+              <span><i class="fas fa-chart-line"></i> Business Intelligence</span>
+              <span><i class="fas fa-blender-phone"></i> Fuzzy Theory</span>
+              <span><i class="fas fa-brain"></i> Generative AI</span>
+              <span><i class="fas fa-network-wired"></i> Deep Learning</span>
+            </div>
+          </li>
+          <li>
+            <div class="edu-title">Intermediate (Pre-Engineering)</div>
+            <div style="font-weight: 500;">City College – Multan</div>
+            <div class="marks" style="display: inline-block; margin-top: 8px;"><i class="fas fa-star"></i> 976/1100 Marks</div>
+          </li>
+          <li>
+            <div class="edu-title">Matriculation</div>
+            <div style="font-weight: 500;">Govt. Girls High School, Multan</div>
+            <div class="marks" style="display: inline-block; margin-top: 8px;"><i class="fas fa-star"></i> 987/1100 Marks</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- RIGHT: TECHNICAL SKILLS (comprehensive, with icons) -->
+      <div class="card">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 1.6rem;">
+          <i class="fas fa-code" style="font-size: 1.9rem; color: #2563eb;"></i>
+          <h2 style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">Technical Skills</h2>
+        </div>
+        
+        <div style="margin-bottom: 1.8rem;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <i class="fas fa-terminal" style="color: #2563eb;"></i>
+            <h3 style="font-size: 1.2rem; font-weight: 600;">Programming Languages</h3>
+          </div>
+          <div class="skills-grid">
+            <span class="skill-chip"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-chip"><i class="fas fa-code"></i> C++</span>
+            <span class="skill-chip"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-chip"><i class="fas fa-calculator"></i> MATLAB</span>
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 1.8rem;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <i class="fas fa-microchip"></i>
+            <h3 style="font-size: 1.2rem; font-weight: 600;">AI &amp; Data Science</h3>
+          </div>
+          <div class="skills-grid">
+            <span class="skill-chip">Machine Learning</span>
+            <span class="skill-chip">Deep Learning</span>
+            <span class="skill-chip">Generative AI</span>
+            <span class="skill-chip">Optimization Techniques</span>
+            <span class="skill-chip">Fuzzy Logic</span>
+            <span class="skill-chip">Business Intelligence</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <i class="fas fa-tools"></i>
+            <h3 style="font-size: 1.2rem; font-weight: 600;">Other Tools</h3>
+          </div>
+          <div class="skills-grid">
+            <span class="skill-chip"><i class="fas fa-paint-brush"></i> Canva</span>
+            <span class="skill-chip"><i class="fas fa-file-alt"></i> MS Office</span>
+            <span class="skill-chip"><i class="fas fa-chart-pie"></i> Data Visualization</span>
+          </div>
+        </div>
+      </div>
+    </div> <!-- end two-col-grid -->
+
+    <!-- ########  PROJECTS + GRAPHIC DESIGN SHOWCASE  ######## -->
+    <div class="two-col-grid" style="margin-bottom: 1.8rem;">
+      <!-- LEFT SIDE: projects (detailed) -->
+      <div class="card">
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 1.5rem;">
+          <i class="fas fa-flask" style="font-size: 1.9rem; color: #2563eb;"></i>
+          <h2 style="border-bottom: none; margin-bottom: 0;">Projects</h2>
+        </div>
+        
+        <div class="project-item">
+          <h4><i class="fas fa-chart-line"></i> Cryptocurrency Analysis Project</h4>
+          <div class="project-desc">
+            <p>▪ Performed data analysis on cryptocurrency market trends</p>
+            <p>▪ Applied machine learning models for prediction</p>
+            <p>▪ Visualized insights using analytical tools</p>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <h4><i class="fas fa-pencil-ruler"></i> Functional Analysis Poster Project</h4>
+          <div class="project-desc">
+            <p>▪ Designed and presented an academic research poster</p>
+            <p>▪ Explained complex mathematical concepts visually</p>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <h4><i class="fas fa-palette"></i> Graphic Designing Skills</h4>
+          <div class="project-desc">
+            <p>▪ Professional poster creation using Canva</p>
+            <p>▪ Academic and technical poster design</p>
+            <p>▪ Creative layout and visual presentation skills</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Strengths + Hobbies (blended) -->
+      <div class="card">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem;">
+          <i class="fas fa-gem" style="font-size: 1.9rem; color: #2563eb;"></i>
+          <h2 style="border-bottom: none; margin-bottom: 0;">Strengths</h2>
+        </div>
+        <ul class="strength-list" style="margin-bottom: 2rem;">
+          <li><i class="fas fa-check-circle"></i> Strong analytical &amp; problem-solving</li>
+          <li><i class="fas fa-check-circle"></i> Creative and technical skill combination</li>
+          <li><i class="fas fa-check-circle"></i> Quick learner and adaptable</li>
+          <li><i class="fas fa-check-circle"></i> Good communication &amp; presentation</li>
+        </ul>
+        
+        <div style="display: flex; align-items: center; gap: 14px; margin: 1.2rem 0 1.2rem;">
+          <i class="fas fa-heart" style="font-size: 1.7rem; color: #2563eb;"></i>
+          <h2 style="border-bottom: none; margin-bottom: 0; font-size: 1.8rem;">Hobbies</h2>
+        </div>
+        <div class="hobby-pills">
+          <span><i class="fas fa-book" style="color: #2563eb;"></i> Book Reading</span>
+          <span><i class="fas fa-paint-brush" style="color: #2563eb;"></i> Painting</span>
+          <span><i class="fas fa-robot" style="color: #2563eb;"></i> Exploring new AI</span>
+        </div>
+
+        <!-- additional touch: mention 'Generative AI' and 'Deep Learning' from current semester -->
+        <div style="margin-top: 2.1rem; background: #f7fbff; padding: 1.2rem; border-radius: 18px; border-left: 6px solid #2563eb;">
+          <i class="fas fa-graduation-cap" style="margin-right: 8px; color: #1f4e8a;"></i> 
+          <span style="font-weight: 600;">Current semester focus:</span> Generative AI, Deep Learning, Fuzzy Theory, Business Intelligence.
+        </div>
+      </div>
+    </div>
+
+    <!-- #####  ADDITIONAL PROFESSIONAL DETAILS: Optimization / Fuzzy / BI (all covered)  ##### -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; background: white; border-radius: 24px; padding: 1.8rem 2.2rem; border: 1px solid #ecf3fa; margin-bottom: 1.2rem;">
+      <div>
+        <i class="fas fa-bolt icon-ring" style="background: #e6f0ff;"></i>
+        <span style="font-weight: 600; margin-left: 10px;">Optimization Theory</span>
+        <span style="color: #436c8c; margin-left: 8px;">· · · </span>
+      </div>
+      <div>
+        <i class="fas fa-brain icon-ring" style="background: #e6f0ff;"></i>
+        <span style="font-weight: 600; margin-left: 10px;">Deep Learning</span>
+        <span style="color: #436c8c; margin-left: 8px;">· · · </span>
+      </div>
+      <div>
+        <i class="fas fa-chart-simple icon-ring" style="background: #e6f0ff;"></i>
+        <span style="font-weight: 600; margin-left: 10px;">Business Intelligence</span>
+      </div>
+      <div>
+        <i class="fas fa-fuzzy icon-ring" style="background: #e6f0ff;"><i class="fas fa-blender-phone" style="font-size: 0.9rem;"></i></i>
+        <span style="font-weight: 600; margin-left: 10px;">Fuzzy Theory</span>
+      </div>
+      <div>
+        <i class="fas fa-robot icon-ring" style="background: #e6f0ff;"></i>
+        <span style="font-weight: 600; margin-left: 10px;">Generative AI</span>
+      </div>
+    </div>
+
+    <!-- #####  subtle divider & footer with contact  ##### -->
+    <hr>
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
+      <div style="display: flex; gap: 25px;">
+        <span><i class="fas fa-phone-alt" style="color: #2563eb;"></i> 0307-64713337</span>
+        <span><i class="fas fa-envelope" style="color: #2563eb;"></i> qsaba7367@gmail.com</span>
+        <span><i class="fas fa-map-pin" style="color: #2563eb;"></i> Multan, Pakistan</span>
+      </div>
+      <div style="color: #3f6280;">
+        <i class="fas fa-certificate"></i> BS Artificial Intelligence · 8th Semester
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>✦ SABA — AI &amp; ML final-year · blending machine learning with creative design ✦</span>
+    </div>
+  </div> <!-- end container -->
+
+</body></html>
